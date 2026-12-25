@@ -289,7 +289,10 @@
     const off = SIM_ASSETS[simState.office];
     const totalAed = apt.priceAed + off.priceAed;
     const totalArea = apt.areaSqm + off.areaSqm;
-    const closingAed = totalAed * 0.065;
+    const dldFeeAed = totalAed * 0.04;
+    const agencyFeeAed = totalAed * 0.021; // 2% Agency Fee + 5% VAT
+    const trusteeFeeAed = 8400; // AED 4,200 per property (> AED 500k)
+    const closingAed = dldFeeAed + agencyFeeAed + trusteeFeeAed;
     const allInAed = totalAed + closingAed;
 
     const annualRentAed = simState.rentMode === 'high'
@@ -306,7 +309,12 @@
     const fmtArea = v => v.toFixed(2).replace('.', ',') + ' m²';
 
     document.getElementById('sim-total-price').textContent = fmtMoneyFromAed(totalAed);
-    document.getElementById('sim-total-area').textContent = `${fmtArea(totalArea)} totales · + gastos de cierre est. (6,5%): ${fmtMoneyFromAed(closingAed)}`;
+    document.getElementById('sim-total-area').textContent = `${fmtArea(totalArea)} totales · + gastos de cierre totales: ${fmtMoneyFromAed(closingAed)}`;
+    const setEl = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    setEl('sim-fee-dld', fmtMoneyFromAed(dldFeeAed));
+    setEl('sim-fee-agency', fmtMoneyFromAed(agencyFeeAed));
+    setEl('sim-fee-trustee', fmtMoneyFromAed(trusteeFeeAed));
+    setEl('sim-fee-total', fmtMoneyFromAed(closingAed));
     document.getElementById('sim-annual-rent').textContent = fmtMoneyFromAed(annualRentAed);
     document.getElementById('sim-monthly-rent').textContent = `${fmtMoneyFromAed(monthlyRentAed)} / mes`;
     document.getElementById('sim-yield').textContent = `${fmtPct(grossYield)} / ${fmtPct(netYield)}`;
