@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Privado Dubái — Apartamento + Oficina (EUR)</title>
+  <meta name="description" content="Selección ejecutiva para inversores en Dubái: Sobha Creek Vistas Tower A (2BR), Escan Marina Tower (1BR) y dos oficinas en Preatoni Tower JLT. Precios en euros, m², mapa interactivo, datos DLD 2026 y simulador de portafolio.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header Minimalista (Estándar Skylink: Marca + WhatsApp solo ícono + Menú) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-monogram">D</span>
+        <span>
+          <span class="brand-title">DUBÁI · PORTAFOLIO PRIVADO</span>
+          <span class="brand-sub">Asesoría Residencial &amp; Comercial</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="https://wa.me/971508379080" target="_blank" rel="noopener noreferrer" class="wa-icon-btn" aria-label="WhatsApp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+          </svg>
+        </a>
+        <button id="btn-menu" class="menu-btn" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú Lateral Deslizante -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="side-drawer" class="drawer-panel" aria-label="Menú de navegación">
+    <div class="drawer-head">
+      <strong class="font-display" style="font-size:1.08rem;">Navegación &amp; Ajustes</strong>
+      <button id="btn-close-drawer" class="menu-btn" aria-label="Cerrar menú">×</button>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="#resumen"><span>Resumen Ejecutivo</span><span>→</span></a>
+      <a href="#apartamentos"><span>Apartamentos (2)</span><span>→</span></a>
+      <a href="#oficinas"><span>Oficinas JLT (2)</span><span>→</span></a>
+      <a href="#mapa"><span>Mapa Interactivo</span><span>→</span></a>
+      <a href="#mercado"><span>Comparativa DLD 2026</span><span>→</span></a>
+      <a href="#crecimiento"><span>Crecimiento Anual</span><span>→</span></a>
+      <a href="#transacciones"><span>Transacciones Reales</span><span>→</span></a>
+      <a href="#simulador"><span>Simulador Apt + Oficina</span><span>→</span></a>
+      <a href="#notas"><span>Notas de Negociación</span><span>→</span></a>
+    </nav>
+
+    <div class="drawer-controls">
+      <div class="control-row">
+        <span class="control-label">Moneda</span>
+        <div class="seg-group">
+          <button class="seg-btn active" data-set-curr="EUR">EUR €</button>
+          <button class="seg-btn" data-set-curr="AED">AED</button>
+        </div>
+      </div>
+      <div class="control-row">
+        <span class="control-label">Tema visual</span>
+        <div class="seg-group">
+          <button class="seg-btn active" data-set-theme="light">Claro</button>
+          <button class="seg-btn" data-set-theme="dark">Oscuro</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:auto;font-size:0.75rem;color:var(--ink-muted);text-align:center;">
+      Tasa de referencia: 1 € = 3,93 AED<br>
+      <span style="color:var(--brass);font-weight:700;">Developed by Tecnoemprende</span>
+    </div>
+  </aside>
+
+  <!-- Hero Cinematográfico -->
+  <section id="top" class="hero-section">
+    <div class="hero-media">
+      <video autoplay loop muted playsinline poster="assets/hero_poster.jpg">
+        <source src="assets/hero_dubai_portfolio.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <span class="eyebrow-pill">Portafolio Curado · Datos Reales DLD 2026 · Valores en Euros y m²</span>
+      <h1 class="hero-title">Portafolio Recomendado en Dubái: Residencia + Oficina Comercial</h1>
+      <p class="hero-sub">Dos apartamentos listos y amueblados (Sobha Hartland y Dubai Marina) combinados con dos oficinas freehold en Preatoni Tower (JLT · DMCC). Incluye galería fotográfica y videos reales, ubicación exacta en el mapa y comparativa con los últimos cierres del Dubai Land Department.</p>
+      <div class="hero-chips">
+        <span class="hero-chip">Sobha Creek Vistas · 2 Hab · 75,25 m²</span>
+        <span class="hero-chip">Escan Marina · 1 Hab · 70,14 m²</span>
+        <span class="hero-chip">Oficinas JLT · 72,19 y 85,94 m²</span>
+        <span class="hero-chip">Elegible Golden Visa 10 Años</span>
+      </div>
+      <div class="hero-cta-row">
+        <a href="#apartamentos" class="btn-primary">Ver Opciones Recomendadas</a>
+        <a href="#simulador" class="btn-outline-light">Armar Combo Apt + Oficina</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPIs Ejecutivos -->
+  <div id="resumen" class="container">
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <span class="kpi-label">Combo Mínimo (Apt + Oficina)</span>
+        <div class="kpi-value" data-money-aed="2450000">623.410 €</div>
+        <span class="kpi-note">Escan 1BR + Oficina 1 JLT</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Rentabilidad Bruta Estimada</span>
+        <div class="kpi-value">6,7% – 8,8%</div>
+        <span class="kpi-note">Basado en contratos DLD nov–dic 2026</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Apreciación Comercial JLT</span>
+        <div class="kpi-value">+31,1% YoY</div>
+        <span class="kpi-note">CAGR 5 años Preatoni Tower: +24,3%/año</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Golden Visa EAU (10 años)</span>
+        <div class="kpi-value">100% Elegible</div>
+        <span class="kpi-note">Las 4 combinaciones superan 508.906 €</span>
+      </div>
+    </div>
+    <div class="fx-note">
+      Conversión aplicada: 1 € = 3,93 AED · 1 m² = 10,7639 sq.ft. · Fuente comparativa: Dubai Land Department (vía DXBInteract, dic 2026)
+    </div>
+  </div>
+
+  <!-- SECCIÓN 1: APARTAMENTOS -->
+  <section id="apartamentos" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Selección Residencial · Listos para Entrar o Alquilar</p>
+        <h2 class="section-title">Apartamentos Recomendados (2 Opciones)</h2>
+        <p class="section-desc">Ambas unidades se encuentran en planta alta, totalmente amuebladas y en torres consolidadas de alta liquidez. Haz clic en cualquier fotografía para ampliarla.</p>
+      </div>
+
+      <div class="property-stack">
+
+        <!-- Opción 1: Sobha Creek Vistas Tower A -->
+        <article class="property-card" id="prop-sobha">
+          <div class="property-grid">
+            <div class="media-pane">
+              <div class="gallery-main-wrap" data-gallery-main="sobha">
+                <span class="gallery-tag-pill">Opción Residencial 1 · Vacío</span>
+                <img src="assets/sobha/sobha_01.jpg" alt="Sobha Creek Vistas Tower A — salón y cocina renovada">
+                <span class="gallery-count-pill">1 / 10 fotos reales</span>
+              </div>
+              <div class="thumb-strip" data-gallery-thumbs="sobha"></div>
+            </div>
+
+            <div class="info-pane">
+              <div class="badge-row">
+                <span class="badge badge-brass">2 Dormitorios · Planta Alta</span>
+                <span class="badge badge-emerald">Vacío · Entrega Inmediata</span>
+                <span class="badge badge-amber">Interiores Renovados</span>
+              </div>
+              <div>
+                <h3 class="prop-title">Sobha Creek Vistas — Tower A</h3>
+                <p class="prop-loc">Sobha Hartland · Al Merkadh (MBR City) · A 10 min de Downtown / Burj Khalifa</p>
+              </div>
+
+              <div class="price-block">
+                <span class="price-main" data-money-aed="1630000">414.758 €</span>
+                <span class="price-unit" data-psqm-aed="2012.35">5.512 €/m²</span>
+                <span class="price-sub-aed">Equivale a AED 1.630.000 · 2.012 AED/sq.ft. · Totalmente amueblado</span>
+              </div>
+
+              <div class="spec-grid">
+                <div class="spec-cell">
+                  <span class="spec-k">Superficie</span>
+                  <span class="spec-v">75,25 m² <small style="color:var(--ink-muted);font-weight:500;">(810 sq.ft.)</small></span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Renta Anual Est. (DLD)</span>
+                  <span class="spec-v positive"><span data-money-aed="110000">27.990 €</span> – <span data-money-aed="125000">31.807 €</span></span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Yield Bruto Estimado</span>
+                  <span class="spec-v positive">6,7% – 7,7% <small style="color:var(--ink-muted);font-weight:500;">(media 7,0%)</small></span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">CAGR Histórico (2021–25)</span>
+                  <span class="spec-v positive">+5,7% / año <small style="color:var(--ink-muted);font-weight:500;">(+24,7% acum.)</small></span>
+                </div>
+              </div>
+
+              <div class="verdict-strip neutral">
+                <strong>Comparativa DLD 2026:</strong> <span style="font-weight:700;">+3,6%</span> sobre la media de reventas individuales sin reformar (<span data-psqm-aed="1943">5.320 €/m²</span>) y <strong>+1,1%</strong> frente al promedio de Sobha Hartland (<span data-psqm-aed="1991">5.453 €/m²</span>). Prima justificada por planta alta, reforma y mobiliario.
+              </div>
+
+              <div class="cta-row">
+                <button class="btn-brass-solid" data-select-sim="apt:sobha">Elegir en mi Portafolio</button>
+                <a href="#mapa" class="btn-outline" data-focus-map="sobha">Ver en Mapa</a>
+              </div>
+
+              <details class="luxury-accordion">
+                <summary>Análisis DLD, nota sobre bloque mayorista y rango de negociación</summary>
+                <div class="accordion-body">
+                  <div>• <strong>Mediana bruta vs. reventa real:</strong> La mediana DLD del edificio en 2026 (<span data-psqm-aed="1650">4.519 €/m²</span>) está distorsionada a la baja por un paquete mayorista de 12 unidades transferido el 16/02/2026 a 1.621 AED/sq.ft.</div>
+                  <div>• <strong>Referencia real para comprador final:</strong> Las 13 reventas individuales 2026 promedian <span data-psqm-aed="1943">5.320 €/m²</span>, con cierres de 2BR de 75–83 m² entre <span data-money-aed="1480000">376.590 €</span> y <span data-money-aed="1800000">458.015 €</span> (picos de <span data-psqm-aed="2137">5.853 €/m²</span>).</div>
+                  <div>• <strong>Rango táctico de oferta recomendado:</strong> <span data-money-aed="1552350">395.000 €</span> – <span data-money-aed="1599510">407.000 €</span>.</div>
+                  <div>• <strong>Perfil ideal:</strong> Inversor que busca calidad de construcción Sobha, demanda familiar estable junto a colegios internacionales y uso propio o alquiler inmediato.</div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <!-- Opción 2: Escan Marina Tower -->
+        <article class="property-card" id="prop-escan">
+          <div class="property-grid">
+            <div class="media-pane">
+              <div class="gallery-main-wrap" data-gallery-main="escan">
+                <span class="gallery-tag-pill">Opción Residencial 2 · Alto Descuento vs. Marina</span>
+                <img src="assets/escan/escan_01.jpg" alt="Escan Marina Tower — salón con vistas abiertas a SZR">
+                <span class="gallery-count-pill">1 / 12 fotos reales</span>
+              </div>
+              <div class="thumb-strip" data-gallery-thumbs="escan"></div>
+            </div>
+
+            <div class="info-pane">
+              <div class="badge-row">
+                <span class="badge badge-brass">1 Dormitorio · Planta Alta</span>
+                <span class="badge badge-emerald">Junto a SZR y Metro</span>
+                <span class="badge badge-brass">Totalmente Amueblado</span>
+              </div>
+              <div>
+                <h3 class="prop-title">Escan Marina Tower — Dubai Marina</h3>
+                <p class="prop-loc">Dubai Marina (Marsa Dubai) · A 700 m del Metro DMCC/JLT y 750 m de las oficinas</p>
+              </div>
+
+              <div class="price-block">
+                <span class="price-main" data-money-aed="1100000">279.898 €</span>
+                <span class="price-unit" data-psqm-aed="1456.95">3.990 €/m²</span>
+                <span class="price-sub-aed">Equivale a AED 1.100.000 · 1.457 AED/sq.ft. · Acceso inmediato a SZR</span>
+              </div>
+
+              <div class="spec-grid">
+                <div class="spec-cell">
+                  <span class="spec-k">Superficie</span>
+                  <span class="spec-v">70,14 m² <small style="color:var(--ink-muted);font-weight:500;">(755 sq.ft.)</small></span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Renta Anual Est. (DLD)</span>
+                  <span class="spec-v positive"><span data-money-aed="75000">19.084 €</span> – <span data-money-aed="85000">21.628 €</span></span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Yield Bruto Estimado</span>
+                  <span class="spec-v positive">6,8% – 7,7% <small style="color:var(--ink-muted);font-weight:500;">(media edif. 8,0%)</small></span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">CAGR Histórico (2021–26)</span>
+                  <span class="spec-v positive">+14,5% / año <small style="color:var(--ink-muted);font-weight:500;">(+96,6% acum.)</small></span>
+                </div>
+              </div>
+
+              <div class="verdict-strip">
+                <strong>Comparativa DLD 2026:</strong> <span style="font-weight:700;color:var(--emerald);">−35,5% por debajo del €/m² promedio de 1BR en Dubai Marina</span> (<span data-psqm-aed="2260">6.190 €/m²</span>) y <strong>−4,3%</strong> bajo los cierres de plantas altas renovadas en la misma torre (<span data-money-aed="1150000">292.621 €</span> – <span data-money-aed="1208000">307.379 €</span>).
+              </div>
+
+              <div class="cta-row">
+                <button class="btn-brass-solid" data-select-sim="apt:escan">Elegir en mi Portafolio</button>
+                <a href="assets/escan/Escan_Marina_Tower_70m2_Dossier.pdf" target="_blank" rel="noopener" class="btn-outline">Descargar Dossier PDF</a>
+                <a href="#mapa" class="btn-outline" data-focus-map="escan">Ver en Mapa</a>
+              </div>
+
+              <details class="luxury-accordion">
+                <summary>Análisis DLD, sinergia con JLT y estrategia de oferta</summary>
+                <div class="accordion-body">
+                  <div>• <strong>Mediana del edificio:</strong> La mediana DLD de 12 ventas 1BR en 2026 es <span data-money-aed="908000">231.043 €</span> (<span data-psqm-aed="1270">3.478 €/m²</span>), correspondiendo principalmente a unidades alquiladas o sin reforma (valor estimado base <span data-money-aed="958850">243.982 €</span>).</div>
+                  <div>• <strong>Comparables directos renovados:</strong> Unidades de 70–71 m² en mejor estado cerraron en abril y julio 2026 en <span data-money-aed="1150000">292.621 €</span> y <span data-money-aed="1208000">307.379 €</span>.</div>
+                  <div>• <strong>Sinergia geográfica única:</strong> Está a solo <strong>~750 m en línea recta</strong> de Preatoni Tower (Oficinas 1 y 2). Ideal si el inversor desea residir o alquilar a ejecutivos que trabajan en JLT/DMCC.</div>
+                  <div>• <strong>Rango táctico de oferta recomendado:</strong> <span data-money-aed="998220">254.000 €</span> – <span data-money-aed="1049310">267.000 €</span>.</div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: OFICINAS EN PREATONI TOWER (JLT) -->
+  <section id="oficinas" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Selección Comercial Freehold · Preatoni Tower (Dubai Star) · JLT</p>
+        <h2 class="section-title">Oficinas Recomendadas en JLT (2 Opciones)</h2>
+        <p class="section-desc">Ambos activos están ubicados en planta alta con vista abierta en Cluster L (DMCC), uno de los edificios comerciales con mayor revalorización registrada en 2026 (<strong>+31,1% YoY</strong>). Reproduce los recorridos en video reales.</p>
+      </div>
+
+      <div class="property-stack">
+
+        <!-- Oficina 1: 72,19 m² Alquilada -->
+        <article class="property-card" id="prop-office1">
+          <div class="property-grid office-grid">
+            <div class="media-pane">
+              <div class="office-video-wrap">
+                <video controls playsinline preload="metadata" poster="assets/office1/oficina_1_poster.jpg">
+                  <source src="assets/office1/oficina_1.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="office-frames-strip">
+                <button class="frame-thumb" data-open-single="assets/office1/oficina_1_poster.jpg" aria-label="Vista oficina 1 fotograma 1">
+                  <img src="assets/office1/oficina_1_poster.jpg" alt="Oficina 1 Preatoni Tower — vista 1">
+                </button>
+                <button class="frame-thumb" data-open-single="assets/office1/oficina_1_frame2.jpg" aria-label="Vista oficina 1 fotograma 2">
+                  <img src="assets/office1/oficina_1_frame2.jpg" alt="Oficina 1 Preatoni Tower — vista 2">
+                </button>
+                <button class="frame-thumb" data-open-single="assets/office1/oficina_1_frame3.jpg" aria-label="Vista oficina 1 fotograma 3">
+                  <img src="assets/office1/oficina_1_frame3.jpg" alt="Oficina 1 Preatoni Tower — vista 3">
+                </button>
+              </div>
+            </div>
+
+            <div class="info-pane">
+              <div class="badge-row">
+                <span class="badge badge-brass">Oficina 1 · Planta Alta · Vista Abierta</span>
+                <span class="badge badge-emerald">Alquilada hasta Julio 2027</span>
+                <span class="badge badge-brass">Freehold · DMCC</span>
+              </div>
+              <div>
+                <h3 class="prop-title">Preatoni Tower (Dubai Star) — 72,19 m²</h3>
+                <p class="prop-loc">Cluster L, Jumeirah Lake Towers (JLT) · A 650 m del Metro DMCC/JLT (Línea Roja)</p>
+              </div>
+
+              <div class="price-block">
+                <span class="price-main" data-money-aed="1350000">343.511 €</span>
+                <span class="price-unit" data-psqm-aed="1737.45">4.759 €/m²</span>
+                <span class="price-sub-aed">Equivale a AED 1.350.000 · 1.737 AED/sq.ft. · Ingreso desde el Día 1</span>
+              </div>
+
+              <div class="spec-grid">
+                <div class="spec-cell">
+                  <span class="spec-k">Superficie</span>
+                  <span class="spec-v">72,19 m² <small style="color:var(--ink-muted);font-weight:500;">(777 sq.ft.)</small></span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Renta Mercado DLD (~72 m²)</span>
+                  <span class="spec-v positive"><span data-money-aed="90000">22.901 €</span> <small style="color:var(--ink-muted);font-weight:500;">(19,8k–29,4k €)</small></span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Yield Bruto Estimado</span>
+                  <span class="spec-v positive">6,7% – 8,2%</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">CAGR Histórico (2021–26)</span>
+                  <span class="spec-v positive">+24,3% / año <small style="color:var(--ink-muted);font-weight:500;">(+31,1% YoY)</small></span>
+                </div>
+              </div>
+
+              <div class="verdict-strip">
+                <strong>Comparativa DLD 2026:</strong> <span style="font-weight:700;color:var(--emerald);">−7,1% bajo el promedio comercial de JLT</span> (<span data-psqm-aed="1870">5.122 €/m²</span>) y prácticamente en paridad con la mediana DLD del edificio (<span data-psqm-aed="1700">4.656 €/m²</span>, solo +2,2%).
+              </div>
+
+              <div class="cta-row">
+                <button class="btn-brass-solid" data-select-sim="office:office1">Elegir en mi Portafolio</button>
+                <a href="#mapa" class="btn-outline" data-focus-map="preatoni">Ver en Mapa</a>
+              </div>
+
+              <details class="luxury-accordion">
+                <summary>Detalles de mercado, comparables y verificación Ejari</summary>
+                <div class="accordion-body">
+                  <div>• <strong>Valoración DLD base:</strong> Para 72,19 m² a mediana del edificio (<span data-psqm-aed="1700">4.656 €/m²</span>) da <span data-money-aed="1320900">336.107 €</span>. El asking price (<span data-money-aed="1350000">343.511 €</span>) entra justo en valor de mercado antes de negociar.</div>
+                  <div>• <strong>Cierres reales 2026 (~72 m²):</strong> Desde <span data-money-aed="1200000">305.344 €</span> (21/07/2026) hasta <span data-money-aed="1550000">394.402 €</span> (08/06/2026) y <span data-money-aed="2100000">534.351 €</span> (01/12/2026, unidad equipada/premium).</div>
+                  <div>• <strong>Verificación obligatoria:</strong> Confirmar renta exacta del contrato <em>Ejari</em> vigente hasta julio 2027 (en nov–dic 2026 se renovaron oficinas de 72 m² entre 19.847 € y 29.389 €/año).</div>
+                  <div>• <strong>Ventaja estratégica:</strong> Flujo de caja inmediato hasta julio 2027 y opción de renovar a renta pico o tomar posesión para sede propia.</div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+        <!-- Oficina 2: 85,94 m² Vacía -->
+        <article class="property-card" id="prop-office2">
+          <div class="property-grid office-grid">
+            <div class="media-pane">
+              <div class="office-video-wrap">
+                <video controls playsinline preload="metadata" poster="assets/office2/oficina_2_poster.jpg">
+                  <source src="assets/office2/oficina_2.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="office-frames-strip">
+                <button class="frame-thumb" data-open-single="assets/office2/oficina_2_poster.jpg" aria-label="Vista oficina 2 fotograma 1">
+                  <img src="assets/office2/oficina_2_poster.jpg" alt="Oficina 2 Preatoni Tower — vista 1">
+                </button>
+                <button class="frame-thumb" data-open-single="assets/office2/oficina_2_frame2.jpg" aria-label="Vista oficina 2 fotograma 2">
+                  <img src="assets/office2/oficina_2_frame2.jpg" alt="Oficina 2 Preatoni Tower — vista 2">
+                </button>
+                <button class="frame-thumb" data-open-single="assets/office2/oficina_2_frame3.jpg" aria-label="Vista oficina 2 fotograma 3">
+                  <img src="assets/office2/oficina_2_frame3.jpg" alt="Oficina 2 Preatoni Tower — vista 3">
+                </button>
+              </div>
+            </div>
+
+            <div class="info-pane">
+              <div class="badge-row">
+                <span class="badge badge-brass">Oficina 2 · Planta Alta · Vista Abierta</span>
+                <span class="badge badge-amber">Vacía · Entrega Inmediata</span>
+                <span class="badge badge-brass">Freehold · DMCC</span>
+              </div>
+              <div>
+                <h3 class="prop-title">Preatoni Tower (Dubai Star) — 85,94 m²</h3>
+                <p class="prop-loc">Cluster L, Jumeirah Lake Towers (JLT) · A 650 m del Metro DMCC/JLT (Línea Roja)</p>
+              </div>
+
+              <div class="price-block">
+                <span class="price-main" data-money-aed="1700000">432.570 €</span>
+                <span class="price-unit" data-psqm-aed="1837.84">5.034 €/m²</span>
+                <span class="price-sub-aed">Equivale a AED 1.700.000 · 1.838 AED/sq.ft. · +19% más superficie que Oficina 1</span>
+              </div>
+
+              <div class="spec-grid">
+                <div class="spec-cell">
+                  <span class="spec-k">Superficie</span>
+                  <span class="spec-v">85,94 m² <small style="color:var(--ink-muted);font-weight:500;">(925 sq.ft.)</small></span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Renta Mercado DLD (~86 m²)</span>
+                  <span class="spec-v positive"><span data-money-aed="120000">30.534 €</span> – <span data-money-aed="150000">38.168 €</span></span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">Yield Bruto Estimado</span>
+                  <span class="spec-v positive">7,1% – 8,8%</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-k">CAGR Histórico (2021–26)</span>
+                  <span class="spec-v positive">+24,3% / año <small style="color:var(--ink-muted);font-weight:500;">(+31,1% YoY)</small></span>
+                </div>
+              </div>
+
+              <div class="verdict-strip neutral">
+                <strong>Comparativa DLD 2026:</strong> <span style="font-weight:700;">−1,7% bajo el promedio comercial de JLT</span> (<span data-psqm-aed="1870">5.122 €/m²</span>) y <strong>+8,1%</strong> sobre la mediana DLD del edificio (<span data-psqm-aed="1700">4.656 €/m²</span>), prima habitual por unidad vacía lista para alquilar a renta pico o uso propio.
+              </div>
+
+              <div class="cta-row">
+                <button class="btn-brass-solid" data-select-sim="office:office2">Elegir en mi Portafolio</button>
+                <a href="#mapa" class="btn-outline" data-focus-map="preatoni">Ver en Mapa</a>
+              </div>
+
+              <details class="luxury-accordion">
+                <summary>Detalles de mercado, comparables y margen de negociación</summary>
+                <div class="accordion-body">
+                  <div>• <strong>Valoración DLD base:</strong> 85,94 m² × <span data-psqm-aed="1700">4.656 €/m²</span> = <span data-money-aed="1572500">400.127 €</span>.</div>
+                  <div>• <strong>Cierres reales 2026 (~85–87 m²):</strong> <span data-money-aed="1595625">406.011 €</span> (30/11/2026, vacía 85,9 m²), <span data-money-aed="1523700">387.710 €</span> (23/11/2026, alquilada 86,8 m²), hasta <span data-money-aed="2150000">547.074 €</span> (22/10/2026) y <span data-money-aed="2215000">563.613 €</span> (27/07/2026).</div>
+                  <div>• <strong>Rango táctico de oferta recomendado:</strong> <span data-money-aed="1591650">405.000 €</span> – <span data-money-aed="1650600">420.000 €</span>.</div>
+                  <div>• <strong>Potencial de alquiler inmediato:</strong> Al estar vacía, permite firmar un contrato nuevo a tarifas 2026/27 (en nov 2026 se cerraron contratos nuevos de 86 m² hasta <span data-money-aed="150000">38.168 €/año</span>).</div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: MAPA INTERACTIVO -->
+  <section id="mapa" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Geolocalización Verificada · Distancia a Metro &amp; Ejes Principales</p>
+        <h2 class="section-title">Ubicación Exacta en el Mapa de Dubái</h2>
+        <p class="section-desc">Explora las 3 torres y su cercanía. Observa la línea punteada entre <strong>Escan Marina Tower</strong> y <strong>Preatoni Tower (JLT)</strong>: están a solo <strong>~750 metros entre sí</strong>.</p>
+      </div>
+
+      <div class="map-card">
+        <div class="map-controls">
+          <button class="map-btn active" data-map-view="all">Ver Todo Dubái</button>
+          <button class="map-btn" data-map-view="sobha">Sobha Creek Vistas</button>
+          <button class="map-btn" data-map-view="escan">Escan Marina</button>
+          <button class="map-btn" data-map-view="preatoni">Preatoni Tower (JLT)</button>
+        </div>
+
+        <div id="dubai-map" aria-label="Mapa interactivo con la ubicación de las 4 propiedades en Dubái"></div>
+
+        <div class="map-locations-grid">
+          <div class="loc-card">
+            <h4>Sobha Creek Vistas — Tower A</h4>
+            <p>Sobha Hartland, Al Merkadh · 25.1797° N, 55.3035° E</p>
+            <p>Entorno residencial premium junto a colegios internacionales y a ~10 min en coche de Downtown Dubai.</p>
+            <a class="loc-link" href="https://www.google.com/maps/search/?api=1&query=25.1797,55.3035" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>
+          </div>
+          <div class="loc-card">
+            <h4>Escan Marina Tower</h4>
+            <p>Dubai Marina · 25.0682° N, 55.1331° E</p>
+            <p>A <strong>0,61 km</strong> (línea recta) de la parada de tranvía JLT y <strong>0,70 km</strong> del Metro DMCC/JLT (Línea Roja). Salida directa a SZR.</p>
+            <a class="loc-link" href="https://www.google.com/maps/search/?api=1&query=25.0682,55.1331" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>
+          </div>
+          <div class="loc-card">
+            <h4>Preatoni Tower (Dubai Star)</h4>
+            <p>Cluster L, JLT · 25.0655° N, 55.1394° E</p>
+            <p>A <strong>0,65 km</strong> (línea recta) del Metro DMCC/JLT (Línea Roja) y a solo <strong>~750 m</strong> de Escan Marina Tower.</p>
+            <a class="loc-link" href="https://www.google.com/maps/search/?api=1&query=25.0655,55.1394" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: COMPARATIVA Y CRECIMIENTO ANUAL (CHART.JS) -->
+  <section id="mercado" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Inteligencia Basada en Datos Oficiales DLD (DXBInteract)</p>
+        <h2 class="section-title">Comparativa de Precio vs. Mercado &amp; Crecimiento Anual</h2>
+        <p class="section-desc">Todos los valores están convertidos a la moneda seleccionada (<strong id="curr-indicator">EUR/m²</strong>). Compara el precio solicitado de cada unidad frente a la mediana del edificio y el promedio de su zona.</p>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Asking vs. Mercado DLD 2026</h3>
+          <p class="chart-sub">Precio por m² solicitado vs. mediana del edificio y promedio de zona</p>
+          <div class="chart-box">
+            <canvas id="chart-compare"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card" id="crecimiento">
+          <h3>Evolución Anual del Valor (2020–2026)</h3>
+          <p class="chart-sub">Precio mediano histórico por m² según transacciones DLD</p>
+          <div class="chart-box">
+            <canvas id="chart-growth"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="cagr-strip">
+        <div class="cagr-card">
+          <div class="cagr-name">Sobha Creek Vistas · 2BR</div>
+          <div class="cagr-num">+5,7% / año</div>
+          <div class="cagr-detail">CAGR 2021–2025 (+24,7% acum.). Zona Sobha Hartland 2020–2026: +30,9% (+4,6%/año).</div>
+        </div>
+        <div class="cagr-card">
+          <div class="cagr-name">Escan Marina · 1BR</div>
+          <div class="cagr-num">+14,5% / año</div>
+          <div class="cagr-detail">CAGR 2021–2026 (+96,6% acum.). Zona Dubai Marina 2021–2026: +44,6% (+7,7%/año).</div>
+        </div>
+        <div class="cagr-card">
+          <div class="cagr-name">Preatoni Tower JLT · Oficinas</div>
+          <div class="cagr-num">+24,3% / año</div>
+          <div class="cagr-detail">CAGR 2021–2026 (+196,7% acum.; <strong>+31,1% solo último año</strong>). JLT zona: +69,1% (+11,1%/año).</div>
+        </div>
+      </div>
+
+      <!-- Tabla de Últimas Transacciones Reales 2026 -->
+      <div class="tx-card" id="transacciones">
+        <h3 class="font-display" style="font-size:1.25rem;">Últimas Transacciones Reales Registradas (DLD 2026)</h3>
+        <p class="chart-sub" style="margin-bottom:0;">Muestra auditada de cierres recientes en cada edificio para validar el precio de entrada.</p>
+
+        <div class="tabs-row">
+          <button class="tab-btn active" data-tx-tab="sobha">Sobha Tower A (2BR)</button>
+          <button class="tab-btn" data-tx-tab="escan">Escan Marina (1BR)</button>
+          <button class="tab-btn" data-tx-tab="preatoni">Preatoni Tower JLT (Oficinas)</button>
+        </div>
+
+        <div class="table-scroll">
+          <table class="dld-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Superficie</th>
+                <th>Precio Total</th>
+                <th>Precio / m²</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tx-tbody"></tbody>
+          </table>
+        </div>
+        <p class="tx-note" id="tx-footnote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: SIMULADOR COMBINADO APT + OFICINA -->
+  <section id="simulador" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Constructor Interactivo de Estrategia</p>
+        <h2 class="section-title">Simula tu Portafolio Combinado (Apartamento + Oficina)</h2>
+        <p class="section-desc">Combina tu apartamento preferido con una de las oficinas de JLT para estimar desembolso total con gastos DLD, rentas mensuales/anuales y valor proyectado a 5 años.</p>
+      </div>
+
+      <div class="sim-card">
+        <div>
+          <div class="sim-group">
+            <span class="sim-group-label">1. Elige tu Apartamento</span>
+            <div class="sim-options">
+              <button class="sim-choice active" data-sim-apt="sobha">
+                <span>
+                  <strong>Sobha Creek Vistas — Tower A</strong>
+                  <small>2BR · 75,25 m² · Vacío · Amueblado y renovado</small>
+                </span>
+                <span class="sim-choice-price" data-money-aed="1630000">414.758 €</span>
+              </button>
+              <button class="sim-choice" data-sim-apt="escan">
+                <span>
+                  <strong>Escan Marina Tower — Dubai Marina</strong>
+                  <small>1BR · 70,14 m² · Junto a SZR/Metro · Amueblado</small>
+                </span>
+                <span class="sim-choice-price" data-money-aed="1100000">279.898 €</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sim-group">
+            <span class="sim-group-label">2. Elige tu Oficina (Preatoni Tower · JLT)</span>
+            <div class="sim-options">
+              <button class="sim-choice active" data-sim-office="office1">
+                <span>
+                  <strong>Oficina 1 — 72,19 m²</strong>
+                  <small>Planta alta · Vista abierta · Alquilada hasta jul 2027</small>
+                </span>
+                <span class="sim-choice-price" data-money-aed="1350000">343.511 €</span>
+              </button>
+              <button class="sim-choice" data-sim-office="office2">
+                <span>
+                  <strong>Oficina 2 — 85,94 m²</strong>
+                  <small>Planta alta · Vista abierta · Vacía (entrega inmediata)</small>
+                </span>
+                <span class="sim-choice-price" data-money-aed="1700000">432.570 €</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sim-group">
+            <span class="sim-group-label">3. Escenario de Alquiler</span>
+            <div class="seg-group">
+              <button class="seg-btn active" data-sim-rent="conservative">Conservador</button>
+              <button class="seg-btn" data-sim-rent="high">Mercado Alto</button>
+            </div>
+          </div>
+
+          <div class="sim-group" style="margin-bottom:0;">
+            <div class="range-row">
+              <span>Apreciación anual estimada</span>
+              <strong id="sim-apprec-val" style="color:var(--brass);">7,0% / año</strong>
+            </div>
+            <input type="range" id="sim-apprec" min="4" max="12" step="0.5" value="7">
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--ink-muted);margin-top:4px;">
+              <span>4% (Prudente)</span>
+              <span>7% (Base)</span>
+              <span>12% (Alcista)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-results">
+          <div class="visa-pill" id="sim-visa-badge">✓ Elegible Golden Visa 10 Años (&gt; 508.906 € / AED 2M)</div>
+
+          <div class="sim-total-box">
+            <span class="kpi-label">Inversión Total de Compra (Apt + Oficina)</span>
+            <div class="sim-total-num" id="sim-total-price">758.270 €</div>
+            <span style="font-size:0.8rem;color:var(--ink-muted);" id="sim-total-area">147,44 m² totales · + gastos de cierre est. (6,5%): 49.288 €</span>
+          </div>
+
+          <div class="sim-metrics">
+            <div class="sim-metric">
+              <span>Renta Anual Estimada</span>
+              <strong class="pos" id="sim-annual-rent">50.891 €</strong>
+            </div>
+            <div class="sim-metric">
+              <span>Renta Mensual Media</span>
+              <strong class="pos" id="sim-monthly-rent">4.241 € / mes</strong>
+            </div>
+            <div class="sim-metric">
+              <span>Yield Bruto / Neto Est.*</span>
+              <strong id="sim-yield">6,7% / 5,4%</strong>
+            </div>
+            <div class="sim-metric">
+              <span>Desembolso con Gastos</span>
+              <strong id="sim-allin">807.557 €</strong>
+            </div>
+            <div class="sim-metric">
+              <span>Valor Estimado en 2031 (5a)</span>
+              <strong class="pos" id="sim-future-val">1.063.513 €</strong>
+            </div>
+            <div class="sim-metric">
+              <span>Ganancia Total 5 Años**</span>
+              <strong class="pos" id="sim-total-gain">+559.696 €</strong>
+            </div>
+          </div>
+
+          <p style="margin:0;font-size:0.74rem;color:var(--ink-muted);">
+            *Gastos de cierre estimados: 4% DLD + tasa Trustee + 2% agencia (~6,5%). Yield neto orientativo descontando 1,3% estimado de service charges anuales.<br>
+            **Incluye plusvalía proyectada en 5 años + rentas brutas acumuladas. Proyección ilustrativa, no garantiza retornos futuros.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 6: NOTAS ESTRATÉGICAS -->
+  <section id="notas" class="section" style="padding-top:20px;">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Due Diligence &amp; Transparencia Total</p>
+        <h2 class="section-title">Puntos Clave Antes de Reservar</h2>
+      </div>
+      <div class="audit-card">
+        <details class="luxury-accordion" open>
+          <summary>Resumen de combinaciones recomendadas según tu perfil</summary>
+          <div class="accordion-body">
+            <div>• <strong>Máxima Rentabilidad + Sinergia (Escan 1BR + Oficina 1 JLT · <span data-money-aed="2450000">623.410 €</span>):</strong> Menor ticket total, ambas propiedades a 750 m de distancia y junto al Metro DMCC/JLT. Excelente potencial de apreciación histórica.</div>
+            <div>• <strong>Balance Premium (Sobha 2BR + Oficina 1 JLT · <span data-money-aed="2980000">758.270 €</span>):</strong> Combina vivienda familiar de alta calidad (Sobha Hartland) con oficina comercial alquilada que genera ingresos desde el primer día.</div>
+            <div>• <strong>Sede Propia / Renta Pico (Sobha 2BR + Oficina 2 JLT · <span data-money-aed="3330000">847.328 €</span>):</strong> Ambas propiedades vacías con entrega inmediata para uso corporativo y residencial o para alquilar a tarifas de mercado 2026/27.</div>
+          </div>
+        </details>
+        <details class="luxury-accordion">
+          <summary>4 verificaciones rápidas previas al depósito (MOU / Form F)</summary>
+          <div class="accordion-body">
+            <div>• <strong>1. Contrato Ejari de Oficina 1 (Preatoni 72,19 m²):</strong> Solicitar copia del contrato vigente hasta julio 2027 para confirmar el importe exacto de alquiler anual y el depósito de garantía transferible al comprador.</div>
+            <div>• <strong>2. Service Charges Exactos (Mollak):</strong> Revisar cuotas comunitarias anuales vigentes en Sobha Tower A, Escan Marina y Preatoni Tower (DMCC) para confirmar el yield neto real.</div>
+            <div>• <strong>3. Plaza de Parking en Escritura:</strong> Verificar en el <em>Title Deed</em> el número exacto de plazas de aparcamiento asignadas en cada unidad.</div>
+            <div>• <strong>4. Rangos de Negociación Sugeridos:</strong> Sobha 2BR (<span data-money-aed="1552350">395k</span>–<span data-money-aed="1599510">407k €</span>) · Escan 1BR (<span data-money-aed="998220">254k</span>–<span data-money-aed="1049310">267k €</span>) · Oficina 2 (<span data-money-aed="1591650">405k</span>–<span data-money-aed="1650600">420k €</span>).</div>
+          </div>
+        </details>
+        <details class="luxury-accordion">
+          <summary>Metodología y fuentes de datos</summary>
+          <div class="accordion-body">
+            <div>• <strong>Transacciones y tendencias:</strong> Dubai Land Department (DLD) consultadas el 25/12/2026 vía DXBInteract para <em>Sobha Creek Vistas Tower A</em>, <em>Escan Marina Tower</em> y <em>Dubai Star (Preatoni Tower, JLT)</em>.</div>
+            <div>• <strong>Nota sobre Sobha Tower A:</strong> El 16/02/2026 se registró un bloque de 12 unidades a 1.621 AED/sq.ft. que reduce la mediana bruta del edificio. En el análisis se muestran tanto la mediana bruta como la media real de reventas individuales.</div>
+            <div>• <strong>Tipo de cambio y superficies:</strong> Tasa media de referencia 1 € = 3,93 AED y factor exacto 1 m² = 10,76391 sq.ft.</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Cerrar">×</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Anterior">‹</button>
+    <img id="lightbox-img" src="" alt="Vista ampliada">
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Siguiente">›</button>
+  </div>
+
+  <!-- WhatsApp Flotante (Solo ícono, sin texto) -->
+  <a href="https://wa.me/971508379080" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+    </svg>
+  </a>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Portafolio privado elaborado con transacciones verificadas del Dubai Land Department (dic 2026) · Valores en EUR (1 € = 3,93 AED) y m².</div>
+      <div class="footer-sig">Developed by Tecnoemprende</div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin=""></script>
+  <script src="app.js"></script>
+  <script>
+    window.SPY_SITE_ID = "dubai-investor-apt-oficina";
+    window.SPY_SITE_NAME = "Portafolio Privado Dubái — Apartamento & Oficina (EUR)";
+    window.SPY_SITE_CATEGORY = "investors";
+  </script>
+  <script src="spy-tracker.js"></script>
+</body>
+</html>
